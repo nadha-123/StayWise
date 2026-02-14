@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post Vacancy - StudentNest</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { primary: '#2563eb', secondary: '#f1f5f9' }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-slate-50 text-slate-900 font-sans min-h-screen">
+
+    <div class="max-w-3xl mx-auto py-12 px-4">
+        <!-- Header -->
+        <div class="mb-8 text-center md:text-left">
+            <h1 class="text-3xl font-bold tracking-tight text-slate-900">Post a Vacancy</h1>
+            <p class="text-slate-600 mt-2">List your PG/Hostel in minutes and reach thousands of students.</p>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="mb-8">
+            <div class="flex justify-between text-xs font-medium text-slate-500 mb-2">
+                <span class="text-primary step-label" data-step="0">Basic Info</span>
+                <span class="step-label" data-step="1">Pricing</span>
+                <span class="step-label" data-step="2">Amenities</span>
+                <span class="step-label" data-step="3">Photos</span>
+            </div>
+            <div class="h-2 bg-slate-200 rounded-full overflow-hidden">
+                <div id="progress-bar" class="h-full bg-primary transition-all duration-300 w-[25%]"></div>
+            </div>
+        </div>
+
+        <!-- Form Card -->
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-6 md:p-8">
+            <form id="vacancy-form" onsubmit="return false;">
+
+                <!-- Step 0: Basic Info -->
+                <div class="step-content" data-step="0">
+                    <h2 class="text-xl font-bold mb-1">Property Details</h2>
+                    <p class="text-slate-500 text-sm mb-6">Tell us about your property.</p>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Property Name</label>
+                            <input type="text" name="title"
+                                class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+                                placeholder="e.g. Stanza Blue">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Full Address</label>
+                            <textarea name="address"
+                                class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary h-24"
+                                placeholder="House No, Street, Landmark..."></textarea>
+                        </div>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">Gender</label>
+                                <select name="gender_pref"
+                                    class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary bg-white">
+                                    <option value="any">Any</option>
+                                    <option value="male">Boys Only</option>
+                                    <option value="female">Girls Only</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-slate-700 mb-1">Sharing</label>
+                                <select name="room_sharing_type"
+                                    class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary bg-white">
+                                    <option value="single">Single Room</option>
+                                    <option value="double">Double Sharing</option>
+                                    <option value="triple">Triple Sharing</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 1: Pricing -->
+                <div class="step-content hidden" data-step="1">
+                    <h2 class="text-xl font-bold mb-1">Rents & Deposits</h2>
+                    <p class="text-slate-500 text-sm mb-6">Set clear expectations for students.</p>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Monthly Rent (₹)</label>
+                            <input type="number" name="price_rent"
+                                class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+                                placeholder="0.00">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Security Deposit (₹)</label>
+                            <input type="number" name="price_deposit"
+                                class="w-full rounded-md border border-slate-300 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+                                placeholder="0.00">
+                        </div>
+                        <div class="flex items-center gap-2 mt-4">
+                            <input type="checkbox" name="food_included" id="food_included"
+                                class="h-4 w-4 text-primary border-slate-300 rounded focus:ring-primary">
+                            <label for="food_included" class="text-sm font-medium text-slate-700">Food/Mess included in
+                                rent?</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Amenities -->
+                <div class="step-content hidden" data-step="2">
+                    <h2 class="text-xl font-bold mb-1">Facilities & Amenities</h2>
+                    <p class="text-slate-500 text-sm mb-6">Select what you provide.</p>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <label
+                            class="flex items-center space-x-3 p-3 border rounded-lg cursor-pointer hover:bg-slate-50 transition">
+                            <input type="checkbox" name="amenity_wifi"
+                                class="h-4 w-4 text-primary border-slate-300 rounded">
+                            <span class="text-sm font-medium">WiFi</span>
+                        </label>
+                        <label
+                            class="flex items-center space-x-3 p-3 border rounded-lg cursor-pointer hover:bg-slate-50 transition">
+                            <input type="checkbox" name="amenity_ac"
+                                class="h-4 w-4 text-primary border-slate-300 rounded">
+                            <span class="text-sm font-medium">AC</span>
+                        </label>
+                        <label
+                            class="flex items-center space-x-3 p-3 border rounded-lg cursor-pointer hover:bg-slate-50 transition">
+                            <input type="checkbox" name="amenity_laundry"
+                                class="h-4 w-4 text-primary border-slate-300 rounded">
+                            <span class="text-sm font-medium">Laundry</span>
+                        </label>
+                        <label
+                            class="flex items-center space-x-3 p-3 border rounded-lg cursor-pointer hover:bg-slate-50 transition">
+                            <input type="checkbox" name="amenity_cctv"
+                                class="h-4 w-4 text-primary border-slate-300 rounded">
+                            <span class="text-sm font-medium">CCTV</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Step 3: Photos (Mock) -->
+                <div class="step-content hidden" data-step="3">
+                    <h2 class="text-xl font-bold mb-1">Upload Photos</h2>
+                    <p class="text-slate-500 text-sm mb-6">High quality photos attract more students.</p>
+
+                    <div
+                        class="border-2 border-dashed border-slate-300 rounded-lg p-12 text-center hover:bg-slate-50 transition-colors cursor-pointer">
+                        <i data-lucide="upload" class="mx-auto h-12 w-12 text-slate-400"></i>
+                        <p class="mt-2 text-sm font-medium text-slate-900">Click to upload or drag and drop</p>
+                        <p class="text-xs text-slate-500">SVG, PNG, JPG or GIF (max. 800x400px)</p>
+                    </div>
+                </div>
+
+                <!-- Success State -->
+                <div id="success-message" class="hidden text-center py-8">
+                    <div
+                        class="h-16 w-16 bg-green-100 text-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                        <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-slate-900">Listing Posted!</h2>
+                    <p class="text-slate-600 mb-6">Your property is now live and visible to students.</p>
+                    <a href="index.html"
+                        class="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">Back
+                        to Home</a>
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="mt-8 flex justify-between" id="form-actions">
+                    <button type="button" id="back-btn"
+                        class="inline-flex items-center justify-center rounded-md border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+                        disabled>
+                        <i data-lucide="arrow-left" class="w-4 h-4 mr-2"></i> Back
+                    </button>
+                    <button type="button" id="next-btn"
+                        class="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">
+                        Next <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Logic -->
+    <script type="module">
+        import client from './js/supabase.js';
+
+        let currentStep = 0;
+        const totalSteps = 4;
+
+        const updateUI = () => {
+            // Hide all steps
+            document.querySelectorAll('.step-content').forEach(el => el.classList.add('hidden'));
+            // Show current step
+            document.querySelector(`.step-content[data-step="${currentStep}"]`).classList.remove('hidden');
+
+            // Update Progress Bar
+            const progress = ((currentStep + 1) / totalSteps) * 100;
+            document.getElementById('progress-bar').style.width = `${progress}%`;
+
+            // Update Labels
+            document.querySelectorAll('.step-label').forEach((el, idx) => {
+                if (idx <= currentStep) el.classList.add('text-primary');
+                else el.classList.remove('text-primary');
+            });
+
+            // Update Buttons
+            document.getElementById('back-btn').disabled = currentStep === 0;
+            const nextBtn = document.getElementById('next-btn');
+            if (currentStep === totalSteps - 1) {
+                nextBtn.innerHTML = `Post Property`;
+            } else {
+                nextBtn.innerHTML = `Next <i data-lucide="arrow-right" class="w-4 h-4 ml-2"></i>`;
+            }
+        };
+
+        document.getElementById('next-btn').addEventListener('click', () => {
+            if (currentStep < totalSteps - 1) {
+                currentStep++;
+                updateUI();
+            } else {
+                // Submit logic
+                document.getElementById('form-actions').classList.add('hidden');
+                document.querySelector(`.step-content[data-step="${currentStep}"]`).classList.add('hidden');
+                document.getElementById('success-message').classList.remove('hidden');
+            }
+        });
+
+        document.getElementById('back-btn').addEventListener('click', () => {
+            if (currentStep > 0) {
+                currentStep--;
+                updateUI();
+            }
+        });
+
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

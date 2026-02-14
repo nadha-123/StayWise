@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Listing Details - StudentNest</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { primary: '#2563eb', secondary: '#f1f5f9' }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-white text-slate-900 font-sans min-h-screen pb-20">
+
+    <!-- Navbar -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="search.html" class="flex items-center gap-2 text-slate-600 hover:text-slate-900">
+                <i data-lucide="arrow-left" class="w-5 h-5"></i> Back to Search
+            </a>
+            <div class="flex gap-2">
+                <button class="p-2 hover:bg-slate-100 rounded-full"><i data-lucide="share-2"
+                        class="w-5 h-5"></i></button>
+                <button class="p-2 hover:bg-slate-100 rounded-full"><i data-lucide="heart" class="w-5 h-5"></i></button>
+            </div>
+        </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid md:grid-cols-3 gap-8 hidden" id="content-container">
+
+        <!-- Left Column: Images & Info -->
+        <div class="md:col-span-2 space-y-8">
+            <!-- Image Gallery -->
+            <div class="aspect-video bg-slate-200 rounded-xl relative overflow-hidden group">
+                <div class="absolute inset-0 flex items-center justify-center text-slate-400" id="prop-image">Image
+                    Placeholder</div>
+                <div class="absolute bottom-4 right-4 bg-black/50 text-white text-xs px-2 py-1 rounded">1/5 Photos</div>
+            </div>
+
+            <!-- Title & Tags -->
+            <div>
+                <h1 class="text-2xl md:text-4xl font-bold text-slate-900 mb-2" id="prop-title">...</h1>
+                <p class="text-slate-500 flex items-center text-lg">
+                    <i data-lucide="map-pin" class="w-4 h-4 mr-2"></i> <span id="prop-address">...</span>
+                </p>
+                <div class="flex gap-3 mt-4">
+                    <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-sm font-medium"
+                        id="prop-gender">...</span>
+                    <span class="border border-slate-200 text-slate-600 px-3 py-1 rounded-full text-sm"
+                        id="prop-sharing">...</span>
+                </div>
+            </div>
+
+            <hr class="border-slate-100">
+
+            <!-- Description -->
+            <div>
+                <h2 class="text-xl font-bold mb-3">About this property</h2>
+                <p class="text-slate-600 leading-relaxed">
+                    A premium student housing facility with all modern amenities. Located just 5 mins walking distance
+                    from the main university gate. We provide home-cooked meals and 24/7 security. Perfect for students
+                    looking for a quiet place to study.
+                </p>
+            </div>
+
+            <!-- Amenities -->
+            <div>
+                <h2 class="text-xl font-bold mb-4">Amenities</h2>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-4" id="amenities-grid">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Pricing & Contact (Sticky) -->
+        <div class="md:col-span-1">
+            <div class="sticky top-24 space-y-6">
+
+                <!-- Price Breakdown Card -->
+                <div class="bg-slate-50 rounded-xl p-6 border border-slate-200">
+                    <h3 class="font-semibold text-lg flex items-center mb-4">
+                        <i data-lucide="banknote" class="w-5 h-5 mr-2"></i> Pricing Breakdown
+                    </h3>
+
+                    <div class="space-y-3 mb-4">
+                        <div class="flex justify-between items-center text-sm">
+                            <span class="text-slate-500">Monthly Rent</span>
+                            <span class="font-bold text-slate-900 text-lg" id="prop-rent">...</span>
+                        </div>
+                        <div class="flex justify-between items-center text-sm">
+                            <span class="text-slate-500">Security Deposit</span>
+                            <span class="font-medium text-slate-900" id="prop-deposit">...</span>
+                        </div>
+                        <div class="flex justify-between items-center text-sm pt-2 border-t border-slate-200/50">
+                            <div class="flex items-center text-slate-500">
+                                <i data-lucide="zap" class="w-4 h-4 mr-2"></i> Electricity
+                            </div>
+                            <span
+                                class="text-amber-600 font-medium text-xs bg-amber-50 px-2 py-0.5 rounded">Excluded</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-amber-50 text-amber-800 text-xs p-3 rounded flex items-start">
+                        <i data-lucide="alert-circle" class="w-4 h-4 mr-2 mt-0.5 shrink-0"></i>
+                        <p>Electricity is charged separately as per meter reading.</p>
+                    </div>
+                </div>
+
+                <!-- Owner Info -->
+                <div class="border rounded-xl p-4 flex items-center gap-4 bg-white">
+                    <div
+                        class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center font-bold text-primary text-xl">
+                        R</div>
+                    <div>
+                        <p class="font-bold text-slate-900">Rajesh Kumar</p>
+                        <p class="text-xs text-green-600 flex items-center font-medium">
+                            <i data-lucide="check-circle-2" class="w-3 h-3 mr-1"></i> Verified Owner
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Contact Buttons -->
+                <div class="grid grid-cols-2 gap-3">
+                    <button
+                        class="flex items-center justify-center w-full border border-slate-300 bg-white py-3 rounded-lg font-medium hover:bg-slate-50 transition">
+                        <i data-lucide="phone" class="w-4 h-4 mr-2"></i> Call
+                    </button>
+                    <button
+                        class="flex items-center justify-center w-full bg-green-600 text-white py-3 rounded-lg font-medium hover:bg-green-700 transition">
+                        <i data-lucide="message-circle" class="w-4 h-4 mr-2"></i> WhatsApp
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- 404 State -->
+    <div id="not-found" class="hidden min-h-[50vh] flex flex-col items-center justify-center">
+        <h2 class="text-2xl font-bold text-slate-900">Property Not Found</h2>
+        <a href="search.html" class="text-primary hover:underline mt-2">Back to Search</a>
+    </div>
+
+    <script>
+        // Mock Data Database
+        const MOCK_DB = {
+            "1": {
+                title: "Elite Scholars Home",
+                address: "123, Student Lane, North Campus, Delhi",
+                rent: 12000,
+                deposit: 24000,
+                gender: "Girls Only",
+                sharing: "Double Sharing",
+                amenities: ["Wifi", "AC", "Laundry", "CCTV", "Gym"]
+            },
+            "2": {
+                title: "Stanza Blue",
+                address: "88, 4th Block, Koramangala, Bangalore",
+                rent: 18000,
+                deposit: 18000,
+                gender: "Boys Only",
+                sharing: "Single Room",
+                amenities: ["Wifi", "Food", "Housekeeping", "Power Backup"]
+            },
+            "3": {
+                title: "Happy Student Living",
+                address: "Plot 42, Hinjewadi Phase 1, Pune",
+                rent: 6500,
+                deposit: 10000,
+                gender: "Co-ed",
+                sharing: "Triple Sharing",
+                amenities: ["Wifi", "Security", "Water Cooler"]
+            }
+        };
+
+        // Load Data
+        const params = new URLSearchParams(window.location.search);
+        const id = params.get('id');
+        const data = MOCK_DB[id];
+
+        if (data) {
+            document.getElementById('content-container').classList.remove('hidden');
+
+            document.getElementById('prop-title').textContent = data.title;
+            document.getElementById('prop-image').textContent = data.title;
+            document.getElementById('prop-address').textContent = data.address;
+
+            document.getElementById('prop-rent').textContent = `₹${data.rent.toLocaleString()}`;
+            document.getElementById('prop-deposit').textContent = `₹${data.deposit.toLocaleString()}`;
+
+            document.getElementById('prop-gender').textContent = data.gender;
+            document.getElementById('prop-sharing').textContent = data.sharing;
+
+            // Render Amenities
+            const amenitiesContainer = document.getElementById('amenities-grid');
+            const icons = { 'Wifi': 'wifi', 'AC': 'wind', 'Laundry': 'shirt', 'CCTV': 'video', 'Gym': 'dumbbell', 'Food': 'utensils', 'Security': 'shield' };
+
+            data.amenities.forEach(am => {
+                const icon = icons[am] || 'check-circle-2';
+                const html = `
+                    <div class="flex items-center gap-3 p-3 rounded-lg border border-slate-200 bg-slate-50">
+                        <i data-lucide="${icon}" class="text-slate-500 w-5 h-5"></i> <span class="font-medium">${am}</span>
+                    </div>
+                `;
+                amenitiesContainer.innerHTML += html;
+            });
+
+        } else {
+            document.getElementById('not-found').classList.remove('hidden');
+        }
+
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>

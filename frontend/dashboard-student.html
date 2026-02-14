@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - StayNest</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="navbar">
+        <h1>🏠 StayNest</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="search.html">Search</a>
+            <a href="#" onclick="api.logout()">Logout</a>
+        </nav>
+    </div>
+
+    <div class="container">
+        <div class="card text-center">
+            <h2>Welcome, <span id="user-name"></span>!</h2>
+            <p style="margin-top: 1rem;">Ready to find your perfect PG?</p>
+            <a href="search.html" class="btn btn-primary mt-2">Search PGs</a>
+        </div>
+
+        <h3>Recently Viewed</h3>
+        <p>Feature coming soon! For now, explore PGs using the search page.</p>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script>
+        // Check auth
+        if (!api.isAuthenticated()) {
+            window.location.href = 'login.html';
+        }
+
+        const user = api.getCurrentUser();
+        document.getElementById('user-name').textContent = user.name;
+    </script>
+</body>
+
+</html>

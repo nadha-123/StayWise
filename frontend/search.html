@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search PGs - StayNest</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="navbar">
+        <h1>🏠 StayNest</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="search.html">Search</a>
+            <a href="login.html" id="auth-link">Login</a>
+        </nav>
+    </div>
+
+    <div class="container">
+        <div class="filter-bar">
+            <h3>Filter PGs</h3>
+            <div class="filter-row">
+                <div class="form-group">
+                    <label>City</label>
+                    <input type="text" id="filter-city" placeholder="e.g., Delhi">
+                </div>
+                <div class="form-group">
+                    <label>Gender</label>
+                    <select id="filter-gender">
+                        <option value="any">Any</option>
+                        <option value="male">Boys Only</option>
+                        <option value="female">Girls Only</option>
+                        <option value="co-ed">Co-ed</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Min Price</label>
+                    <input type="number" id="filter-min-price" placeholder="Min">
+                </div>
+                <div class="form-group">
+                    <label>Max Price</label>
+                    <input type="number" id="filter-max-price" placeholder="Max">
+                </div>
+                <div class="form-group">
+                    <label>Sharing</label>
+                    <select id="filter-sharing">
+                        <option value="any">Any</option>
+                        <option value="single">Single</option>
+                        <option value="double">Double</option>
+                        <option value="triple">Triple</option>
+                    </select>
+                </div>
+            </div>
+            <button class="btn btn-primary" onclick="searchPGs()">Search</button>
+            <button class="btn btn-secondary" onclick="resetFilters()">Reset</button>
+        </div>
+
+        <h2>Available PGs</h2>
+        <div class="card-grid" id="listings-container">
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script>
+        // Update auth link
+        if (api.isAuthenticated()) {
+            const user = api.getCurrentUser();
+            document.getElementById('auth-link').textContent = user.name;
+            document.getElementById('auth-link').href = user.role === 'owner' ? 'dashboard-owner.html' : 'dashboard-student.html';
+        }
+
+        async function searchPGs() {
+            const filters = {
+                city: document.getElementById('filter-city').value,
+                gender: document.getElementById('filter-gender').value,
+                min_price: document.getElementById('filter-min-price').value,
+                max_price: document.getElementById('filter-max-price').value,
+                sharing: document.getElementById('filter-sharing').value
+            };
+
+            // Remove empty filters
+            Object.keys(filters).forEach(key => {
+                if (!filters[key] || filters[key] === 'any') delete filters[key];
+            });
+
+            const { ok, data } = await api.getListings(filters);
+            const container = document.getElementById('listings-container');
+
+            if (ok && data.listings && data.listings.length > 0) {
+                container.innerHTML = data.listings.map(listing => `
+                    <div class="listing-card" onclick="window.location.href='pg-detail.html?id=${listing.id}'">
+                        <img src="${listing.images[0] || 'https://via.placeholder.com/400x200?text=PG+Image'}" alt="${listing.title}">
+                        <div class="listing-card-body">
+                            <h3>${listing.title}</h3>
+                            <p>📍 ${listing.city}</p>
+                            <div class="listing-price">₹${listing.price}/month</div>
+                            <div class="listing-tags">
+                                <span class="tag">${listing.gender}</span>
+                                <span class="tag">${listing.sharing} sharing</span>
+                                ${listing.amenities.slice(0, 2).map(a => `<span class="tag">${a}</span>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            } else {
+                container.innerHTML = '<p style="grid- column: 1/-1; text-align: center;">No PGs found matching your criteria.</p>';
+            }
+        }
+
+        function resetFilters() {
+            document.getElementById('filter-city').value = '';
+            document.getElementById('filter-gender').value = 'any';
+            document.getElementById('filter-min-price').value = '';
+            document.getElementById('filter-max-price').value = '';
+            document.getElementById('filter-sharing').value = 'any';
+            searchPGs();
+        }
+
+        // Initial load
+        searchPGs();
+    </script>
+</body>
+
+</html>
